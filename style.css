@@ -7,20 +7,20 @@ button[hidden]{display:none}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 img{pointer-events:none}
 main,.scene{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate}
-main:before,#seat:before,#dog:before{content:"";position:absolute;inset:-10%;background:center/cover url(room.png);filter:blur(24px) brightness(.58);z-index:-1}
-#seat:before{background-image:url(view.png)}#dog:before{background-image:url(pet.png)}
+main:before,#seat:before,#dog:before{content:"";position:absolute;inset:-10%;background:center/cover url(room-bg.jpg);z-index:-1}
+#seat:before,#dog:before{background-image:none}
+#seat.scene-loaded:before{background-image:url(view-bg.jpg)}#dog.scene-loaded:before{background-image:url(pet-bg.jpg)}
 .frame{position:relative;flex:none;overflow:hidden;grid-area:1/1;place-self:center;box-shadow:0 0 50px #23162044}
 #stage{width:clamp(49dvh,100vw,69dvh);height:min(100dvh,210vw)}
 .close{width:min(100vw,100dvh);height:min(100dvh,211vw)}
 .painting{width:100%;height:100%;position:absolute;inset:0}
 .close .painting{object-fit:cover;object-position:50% 51%}
 #seat .painting{object-position:50% 60%}
-#room{transition:filter 1s}
 .spot{position:absolute;border-radius:35%;touch-action:manipulation}
 .spot:focus-visible{background:#ffe6ad17}
 .scene{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .65s,visibility 0s .65s}
 .scene.active{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
-.overlay{background:#21141b9c;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);padding:calc(var(--safe) + 54px) 12px var(--foot);transition-duration:.32s,0s}
+.overlay{background:transparent;padding:calc(var(--safe) + 54px) 12px var(--foot);transition-duration:.32s,0s}
 .dial{position:fixed;top:var(--safe);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#28182163;border:1px solid #fff3d932;color:#fff5df;backdrop-filter:blur(10px);transition:opacity .7s}
 #exit{left:max(15px,env(safe-area-inset-left))}#music{right:max(15px,env(safe-area-inset-right))}
 #bars{display:none;align-items:center;gap:3px;height:21px}
@@ -43,8 +43,7 @@ body[data-light="1"] #lights .lamp,body[data-light="2"] #lights .lamp{opacity:0}
 .snow{position:absolute;overflow:hidden;inset:0;pointer-events:none}
 #smallSnow{inset:7% 80% 70% 2%;clip-path:polygon(0 0,100% 9%,100% 95%,35% 100%)}
 #nearSnow{inset:0 9% 26% 14%}
-.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff9ef;animation:fall linear infinite}
-@keyframes fall{0%{transform:translate(0,-8px)}35%{transform:translate(-9px,calc(var(--fall)*.35))}75%{transform:translate(8px,calc(var(--fall)*.75))}100%{transform:translate(-6px,var(--fall))}}
+.snow canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .steam{position:absolute;left:85.7%;top:70.3%;width:1.6%;height:5%;pointer-events:none}
 #seat .steam{left:67%;top:71%;height:10%;width:3%}
 .steam i{position:absolute;bottom:0;width:100%;height:45%;border-radius:100%;background:#ffead1;filter:blur(3px);animation:steam 5.6s infinite ease-out;opacity:0}
@@ -77,7 +76,7 @@ article button svg{width:20px;height:20px}article button[aria-pressed=true] svg{
 #colors [aria-pressed=true]:after{outline:1.5px solid #fff4db;outline-offset:3px}
 #eraser[aria-pressed=true]{color:#ffb969}#row input{width:48%;accent-color:#f3bd88}#undo:disabled{opacity:.32}
 @media(min-aspect-ratio:1/1){
-main:before{background-image:url(wide.png)}
+main:before{background-image:url(wide-bg.jpg)}
 #stage{width:min(100vw,199dvh);height:min(100dvh,73vw)}
 #smallSnow{inset:4% 79.6% 52% 5.6%;clip-path:polygon(0 0,100% 11%,100% 85%,70% 100%,10% 100%)}
 #stage .steam{left:83.4%;top:76%;height:12%;width:1.1%}
@@ -94,3 +93,15 @@ main:before{background-image:url(wide.png)}
 .overlay{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
 #feed{min-height:0}
 @media(max-aspect-ratio: 49/100){#stage{width:100vw;height:100dvh}}
+
+#room.motion-paused *, .scene.motion-paused *, body.page-hidden *{animation-play-state:paused!important}
+.scene.motion-paused{content-visibility:hidden}
+
+#overlayBackdrop{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .32s,visibility 0s .32s}
+#overlayBackdrop.active{opacity:1;visibility:visible;transition-delay:0s}
+body.overlay-covered #room{visibility:hidden}
+@media(min-aspect-ratio:1/1){
+ #seat.scene-loaded:before{background-image:url(view-bg-landscape.jpg)}
+ #dog.scene-loaded:before{background-image:url(pet-bg-landscape.jpg)}
+}
+@media(prefers-reduced-motion:reduce){#overlayBackdrop{transition:none!important}}
