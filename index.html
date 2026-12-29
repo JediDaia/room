@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тихий вечер</title>
+<meta name="theme-color" content="#473339"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head><body data-scene="home">
+<main id="room" aria-label="Комната">
+<div class="frame" id="stage">
+<picture><source media="(min-aspect-ratio: 1/1)" srcset="wide.png"><img class="painting" alt="Зимний вечер. Пудель на кровати, кресла у ёлки, за окном падает снег." src="room.png" fetchpriority="high"></picture>
+<div class="snow" id="smallSnow"></div>
+<div id="easel"></div>
+<div id="shade"></div>
+<div id="lights"></div>
+<div class="steam"></div>
+<div id="targets"></div>
+</div>
+</main>
+<section class="scene" id="seat" aria-label="В кресле" inert>
+<div class="frame close"><img class="painting" src="view.png" alt="Чашка на подоконнике, ёлка и огни Петербурга"><div class="snow" id="nearSnow"></div><div class="steam"></div>
+<button class="spot" style="left:11%;top:8%;width:80%;height:61%" aria-label="Подойти к окну" id="lean"></button></div>
+</section>
+<section class="scene" id="city" aria-label="У окна" inert><div id="outside"><img src="sky.png" alt="Петербург под снегом" draggable="false"></div><div class="snow" id="bigSnow"></div></section>
+<section class="scene" id="dog" aria-label="Рядом с пуделем" inert>
+<div class="frame close"><img class="painting" src="pet.png" alt="Устроился поудобнее и закрыл глаза"><button class="spot" id="stroke" aria-label="Погладить пуделя"></button></div>
+</section>
+<section class="scene overlay" id="phone" aria-label="Лента" inert>
+<div id="feed"><header><svg width="25" height="25" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"><path d="M28 11C25 0 5-3 4 15S23 33 27 24C31 14 12 11 11 18S22 24 21 14C21 8 14 7 11 11"/></svg>Для тебя</header><div id="posts"></div></div>
+</section>
+<section class="scene overlay" id="art" aria-label="Мольберт" inert>
+<div id="board"><canvas id="paper" width="900" height="1080" aria-label="Холст для рисунка"></canvas>
+<div id="tools"><div id="colors"></div>
+<div id="row"><button id="eraser" aria-label="Ластик"><svg viewBox="0 0 24 24"><path d="m4 11 9-9 9 9-10 10H8l-6-6zM7 8l9 9M11 21h11"/></svg></button>
+<input id="size" type="range" min="3" max="86" value="13" aria-label="Толщина линии">
+<button id="undo" aria-label="Отменить"><svg viewBox="0 0 24 24"><path d="M4 11q3-6 10-5a8 8 0 1 1-4 15M4 4v8h8"/></svg></button>
+<button id="clear" aria-label="Чистый лист"><svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM14 2v6h6"/></svg></button></div></div></div>
+</section>
+<button class="dial" id="exit" aria-label="Вернуться" hidden><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+<button class="dial" id="music" aria-label="Включить лоу-фай" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 17V6l12-3v11M8 9l12-3"/><ellipse cx="5.3" cy="17.8" rx="3" ry="2.4" transform="rotate(-15 5.3 17.8)" fill="currentColor"/><ellipse cx="17.2" cy="14.8" rx="3" ry="2.4" transform="rotate(-15 17.2 14.8)" fill="currentColor"/></svg><span id="bars"><i></i><i></i><i></i><i></i></span></button>
+<audio id="track" src="lofi.mp3" loop preload="metadata"></audio>
+<script src="room.js"></script>
+</body></html>
