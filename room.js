@@ -13,7 +13,10 @@ function loadScene(to){
    if(im.decode)im.decode().catch(()=>{});
   }
  }
- if(to==='phone')$('feed').classList.add('avatars-loaded');
+ if(to==='phone'){
+  $('feed').classList.add('avatars-loaded');
+  for(const im of $('feed').querySelectorAll('img[data-src]')){im.src=im.dataset.src;im.removeAttribute('data-src')}
+ }
 }
 function syncMotion(previous){
  clearTimeout(motionTimer);
@@ -249,8 +252,8 @@ function petNote(){
  petTimer=setTimeout(()=>{note.classList.remove('awake');note.lastChild.textContent='спит и тихонько сопит'},2600);
 }
 $('stroke').addEventListener('pointerdown',petNote);$('stroke').addEventListener('click',e=>{if(e.detail===0)petNote()});
-const avatarCount=14;
-const avatarIndex={zhenya:0,mira:1,lev:2,nina:3,sonya:4,businka:5,sketch:6,city:7,tree:8,gifts:9,cup:10,shelf:11,lamp:12,phone:13,you:6};
+const avatarCount=17;
+const avatarIndex={zhenya:0,mira:1,lev:2,nina:3,sonya:4,businka:5,sketch:6,city:7,tree:8,gifts:9,cup:10,shelf:11,lamp:12,phone:13,tangerine:14,clock:15,olga:16,you:6};
 const authors={
  zhenya:{name:'Женя',handle:'@zhenya',av:'zhenya'},
  businka:{name:'Бусинка',handle:'@businka',av:'businka'},
@@ -263,6 +266,9 @@ const authors={
  sonya:{name:'Соня',handle:'@sonya.draws',av:'sonya'},
  cup:{name:'Чашка на подоконнике',handle:'@tea',av:'cup'},
  shelf:{name:'Книжная полка',handle:'@polka',av:'shelf'},
+ tangerine:{name:'Мандарины',handle:'@mandariny',av:'tangerine'},
+ clock:{name:'Куранты',handle:'@kuranty',av:'clock'},
+ olga:{name:'Ольга с пятого',handle:'@olga.pirozhki',av:'olga'},
  you:{name:'Ты',handle:'',av:'you'}
 };
 // Original notes keep their ids, so likes saved by the previous version stay on the same posts.
@@ -277,31 +283,22 @@ const posts=[
   {id:'p1r3',by:'tree',time:'22:30',text:'подтверждаю. подушка была стратегическая.'}
  ]},
  {id:'p2',by:'spb',time:'22:15',likes:31,text:'Спрашивали, будет ли солнце в декабре.\n\nСудя по тому, что она сейчас читает этот пост, будет.'},
- {id:'n2',by:'lev',time:'22:48',likes:9,text:'Если нужен фильм на такой вечер: «Магазинчик за углом». Там письма, снег и люди, которые долго не догадываются о главном.\n\nСмотреть под пледом. Плед обязателен.',replies:[
-  {id:'n2r1',by:'sonya',time:'23:01',text:'а я бы добавила «Эта замечательная жизнь». там тоже снег и всё заканчивается хорошо.'},
-  {id:'n2r2',by:'lev',time:'23:05',text:'принято. записываю в зимний список.'}
- ]},
  {id:'p3',by:'zhenya',time:'23:10',likes:18,text:'Мне с тобой нравится даже по отдельности заниматься своими делами в одной комнате. Особенно когда ты вдруг показываешь мне какую-нибудь дичь в телефоне.'},
  {id:'p4',by:'box',time:'23:37',likes:11,text:'Внутри меня паспорт, ложка, три зарядки и ещё одна коробка «Разное».\n\nЯ тоже не понимаю, как мы сюда попали.',replies:[
   {id:'p4r1',by:'shelf',time:'23:45',text:'у меня на верхней полке тоже коробка. в ней только одна перчатка.'},
   {id:'p4r2',by:'box',time:'23:50',text:'вторая, наверное, у меня. проверю после праздников.'}
  ]},
- {id:'n4',by:'nina',time:'вчера',likes:17,text:'Совет на выходные: выйти пройтись, когда только выпал снег и его ещё никто не тронул. Лучше поздно, когда фонари уже горят.\n\nИдти медленно. Слушать, как он скрипит. Возвращаться с холодными щеками и сразу к чаю.'},
  {id:'p5',by:'businka',time:'00:03',likes:27,text:'проверила, не упало ли что-нибудь вкусное на кухне.\n\nпока писала, могло упасть.',replies:[
   {id:'p5r1',by:'box',time:'00:08',text:'ничего не падало. я бы услышала.'},
   {id:'p5r2',by:'businka',time:'00:09',text:'проверю ещё раз. на всякий случай.'}
  ]},
  {id:'p6',by:'tree',time:'00:14',likes:8,text:'Стою нарядная, ничего не делаю. Все довольны.\n\nМогу поделиться опытом.'},
- {id:'n5',by:'shelf',time:'00:26',likes:7,text:'Книга на такой вечер — «Мой дедушка был вишней» Анджелы Нанетти. Тёплая, немного грустная и очень добрая.\n\nЧитать медленно, по одной главе, пока остывает чай.'},
  {id:'p7',by:'zhenya',time:'00:41',likes:21,text:'Знаешь, что я бы сейчас сделал? Поправил тебе одеяло, лёг рядом и сложил бы на тебя свои холодные ноги.\n\nНу ладно, сначала согрел бы.'},
- {id:'n6',by:'sonya',time:'00:55',likes:12,text:'Сегодня рисовала окно, пока все спали. Получилось не окно, а кот. Не знаю, как так вышло.\n\nОставлю. Кот тоже зимний.',replies:[
-  {id:'n6r1',by:'businka',time:'01:02',text:'кот одобрен. я его обнюхала.'},
-  {id:'n6r2',by:'sonya',time:'01:04',text:'спасибо, Бусинка. это лучшая рецензия.'},
-  {id:'n6r3',by:'zhenya',time:'01:10',text:'мольберт в комнате свободен, если захочешь попробовать.'}
- ]},
  {id:'p8',by:'businka',time:'01:18',likes:34,text:'если она уснёт, я тут посижу.'},
  {id:'p9',by:'zhenya',time:'01:47',likes:42,text:'Я хотел, чтобы у тебя было место, где можно просто побыть. Даже когда вокруг коробки, пакеты и тридцать чатов.\n\nОбнимаю тебя.'}
 ];
+const newYearPosts=[{"id":"ny1","by":"businka","time":"23:46","likes":58,"text":"31 декабря. каждый, кто заходит на кухню, говорит: «Бусинка, не сейчас».\n\nа когда? в следующем году?","replies":[{"id":"ny1r1","by":"zhenya","time":"23:47","text":"Бусинка, ты уже съела два кусочка морковки."},{"id":"ny1r2","by":"businka","time":"23:48","text":"это была проверка качества морковки."},{"id":"ny1r3","by":"zhenya","time":"23:49","text":"а третий кусочек почему у тебя на лапе?"},{"id":"ny1r4","by":"businka","time":"23:50","text":"повторная проверка. независимая."}]},{"id":"ny2","by":"mira","time":"23:44","likes":36,"text":"Опрос государственной важности. С чего начнёшь новогодний стол?","poll":[["Оливье",48],["Мандарины",35],["Чай и плед",41],["Всё сразу",67]],"replies":[{"id":"ny2r1","by":"lev","time":"23:45","text":"Оливье. Я человек традиций."},{"id":"ny2r2","by":"mira","time":"23:46","text":"ты в прошлом году ел его три дня подряд"},{"id":"ny2r3","by":"lev","time":"23:47","text":"вот поэтому и традиции."},{"id":"ny2r4","by":"nina","time":"23:48","text":"а я за мандарины. уже пахнет весь подъезд 🍊"}]},{"id":"ny3","by":"zhenya","time":"23:39","likes":64,"text":"Все готовятся к полуночи. Бусинка уже начала отмечать: забралась на кровать и отказалась двигаться до января.","image":{"src":"feed-businka.jpg?v=20261231","alt":"Бусинка отдыхает на кровати в новогодний вечер","width":560,"height":356},"replies":[{"id":"ny3r1","by":"sonya","time":"23:40","text":"она даже не шевельнула ухом, когда я вошла"},{"id":"ny3r2","by":"businka","time":"23:41","text":"я шевельнула. внутренне."},{"id":"ny3r3","by":"sonya","time":"23:42","text":"прости, что не заметила внутреннее движение уха"}]},{"id":"ny4","by":"tangerine","time":"23:33","likes":29,"text":"Купили килограмм мандаринов «на всякий случай».\n\nСлучай наступил в 11:04."},{"id":"ny5","by":"olga","time":"23:26","likes":47,"text":"Девочки, мальчики, я опять сделала таз оливье. Нас будет четверо. Бусинка пятая, но ей нельзя.\n\nЕсть желающие прийти с контейнером 1 января?","replies":[{"id":"ny5r1","by":"mira","time":"23:27","text":"я приду! беру два контейнера"},{"id":"ny5r2","by":"olga","time":"23:28","text":"бери три, я ещё селёдку под шубой сделала"},{"id":"ny5r3","by":"zhenya","time":"23:29","text":"Ольга, а можно я принесу пустую тару уже сегодня?"},{"id":"ny5r4","by":"olga","time":"23:30","text":"Женя, ты вчера приносил пустую тару и ушёл с пирожками"},{"id":"ny5r5","by":"zhenya","time":"23:31","text":"у тебя очень гостеприимная квартира"}]},{"id":"ny6","by":"tree","time":"23:19","likes":41,"text":"Мои планы на 2027:\n1. Стоять ровно.\n2. Не осыпаться.\n3. Выдержать Бусинку, которая каждый вечер нюхает нижние ветки.","replies":[{"id":"ny6r1","by":"businka","time":"23:20","text":"я проверяю, не появились ли подарки."},{"id":"ny6r2","by":"tree","time":"23:21","text":"подарки под ёлкой, а ты нюхаешь мои ветки."},{"id":"ny6r3","by":"businka","time":"23:22","text":"для порядка."}]},{"id":"ny7","by":"lev","time":"23:11","likes":33,"text":"Включил «Иронию судьбы» для фона. Через десять минут уже повторял реплики вслух. Соседка через стену договорила за меня следующую фразу.","replies":[{"id":"ny7r1","by":"nina","time":"23:12","text":"это и есть новогоднее чудо"},{"id":"ny7r2","by":"lev","time":"23:13","text":"теперь думаю постучать и предложить досмотреть вместе"},{"id":"ny7r3","by":"nina","time":"23:14","text":"постучи. только не в 23:59"}]},{"id":"ny8","by":"sonya","time":"23:02","likes":38,"text":"Заворачивала подарок 40 минут. Скотч прилип к рукам, к волосам и, кажется, к моей душе.\n\nБусинка подошла и легла прямо в подарочный пакет.","replies":[{"id":"ny8r1","by":"businka","time":"23:03","text":"пакет был удобный."},{"id":"ny8r2","by":"sonya","time":"23:04","text":"там должен был лежать свитер"},{"id":"ny8r3","by":"businka","time":"23:05","text":"свитер менее пушистый."},{"id":"ny8r4","by":"sonya","time":"23:06","text":"ладно, вручим тебя. свитер положим рядом"}]},{"id":"ny9","by":"clock","time":"22:52","likes":52,"text":"Куранты напоминают: до полуночи осталось совсем немного.\n\nЧек-лист: бокалы ✓ мандарины ✓ плед ✓ желание ✓\nБусинка на кровати ✓✓✓","countdown":true},{"id":"ny10","by":"nina","time":"22:42","likes":30,"text":"Составляю список обещаний на новый год. Пункт первый: не составлять слишком длинные списки.\n\nПока выполняется идеально.","replies":[{"id":"ny10r1","by":"lev","time":"22:43","text":"запиши ещё «спать нормально»"},{"id":"ny10r2","by":"nina","time":"22:44","text":"запишу 3 января. 1 и 2 буду восстанавливаться"},{"id":"ny10r3","by":"lev","time":"22:45","text":"разумный план"}]},{"id":"ny11","by":"spb","time":"22:30","likes":45,"text":"Петербург на 31 декабря: в одних окнах мигают гирлянды, в других люди в последний момент бегут за хлебом. Снег решил не вмешиваться и просто тихо идёт.","replies":[{"id":"ny11r1","by":"nina","time":"22:31","text":"это я бежала за хлебом"},{"id":"ny11r2","by":"spb","time":"22:32","text":"успела?"},{"id":"ny11r3","by":"nina","time":"22:33","text":"да. ещё взяла батарейки, потому что в прошлом году фонарик сел ровно в полночь"}]},{"id":"ny12","by":"box","time":"22:17","likes":22,"text":"Отчёт о новогодних поисках:\n— запаска для гирлянды: не найдена\n— свечи: найдены\n— зажигалка: найдена там, где её точно не было\n— носок без пары: наконец нашёл пару. Праздник уже удался.","replies":[{"id":"ny12r1","by":"shelf","time":"22:18","text":"пара лежала на мне весь год. я ждала подходящего момента."}]},{"id":"ny13","by":"zhenya","time":"22:00","likes":71,"text":"Не буду ничего обещать на весь год. Начну с маленького: сегодня до полуночи никуда не спешим, пьём чай и выбираем самый дурацкий новогодний фильм.","replies":[{"id":"ny13r1","by":"mira","time":"22:01","text":"можно я с вами на фильм?"},{"id":"ny13r2","by":"zhenya","time":"22:02","text":"конечно. Бусинка выделила одно место на краю дивана"},{"id":"ny13r3","by":"businka","time":"22:03","text":"я выделила половину подушки. не преувеличивай."},{"id":"ny13r4","by":"mira","time":"22:04","text":"беру половину подушки, спасибо, Бусинка"}]},{"id":"ny14","by":"olga","time":"21:42","likes":26,"text":"Если вы тоже в последний день года доделываете всё, что откладывали с января, знайте: вы не одни. Я только что наконец пришила пуговицу к пальто.\n\nИголкой. Без свидетелей. Горжусь.","replies":[{"id":"ny14r1","by":"sonya","time":"21:43","text":"я вчера дописала открытки за прошлый Новый год"},{"id":"ny14r2","by":"olga","time":"21:44","text":"отправила?"},{"id":"ny14r3","by":"sonya","time":"21:45","text":"исправила год. получилась винтажная открытка"}]},{"id":"ny15","by":"businka","time":"21:23","likes":49,"text":"с наступающим. я буду спать."}];
+posts.unshift(...newYearPosts);
 const replyIcon='<svg viewBox="0 0 24 24"><path d="M20.5 11.6a8 8 0 0 1-8.4 8 9 9 0 0 1-3.6-.8L4 20l1.3-4A7.8 7.8 0 0 1 4 11.6a8 8 0 0 1 8.2-8 8 8 0 0 1 8.3 8Z"/></svg>';
 let savedReplies={};
 try{savedReplies=JSON.parse(read('replies')||'{}')||{}}catch{savedReplies={}}
@@ -333,6 +330,59 @@ function replyEl(r,mine){
  if(mine)el.classList.add('mine');
  return el;
 }
+function pollEl(post){
+ const box=document.createElement('div');box.className='poll';
+ const key='poll.'+post.id;
+ const render=()=>{
+  const saved=read(key);
+  const chosen=saved!==null&&saved!==''&&Number.isInteger(Number(saved))?Number(saved):-1;
+  const voted=chosen>=0&&chosen<post.poll.length;
+  const total=post.poll.reduce((sum,o,i)=>sum+o[1]+(voted&&i===chosen?1:0),0);
+  box.replaceChildren();
+  post.poll.forEach((option,i)=>{
+   const b=document.createElement('button');b.type='button';b.className='poll-option';
+   const pct=Math.round((option[1]+(voted&&i===chosen?1:0))/total*100);
+   b.setAttribute('aria-pressed',String(voted&&i===chosen));
+   if(voted){
+    b.classList.add('voted');
+    const bar=document.createElement('i');bar.style.width=pct+'%';b.append(bar);
+   }
+   const label=document.createElement('span');label.textContent=(voted&&i===chosen?'✓ ':'')+option[0];b.append(label);
+   if(voted){const value=document.createElement('span');value.textContent=pct+'%';b.append(value)}
+   b.onclick=()=>{save(key,String(i));render();box.children[i].focus({preventScroll:true})};
+   box.append(b);
+  });
+  const foot=document.createElement('div');foot.className='poll-foot';
+  foot.textContent=plural(total,'голос','голоса','голосов')+(voted?'':' · выбери вариант');
+  box.append(foot);
+ };
+ render();return box;
+}
+function countdownEl(){
+ const box=document.createElement('div');box.className='countdown';
+ const label=document.createElement('span'),value=document.createElement('strong');
+ box.append(label,value);
+ const update=()=>{
+  if(!document.getElementById('phone').classList.contains('active'))return;
+  const now=new Date();
+  // Moscow is UTC+3 throughout the year.
+  const moscow=new Date(now.getTime()+3*3600000);
+  const year=moscow.getUTCFullYear();
+  const next=Date.UTC(year+1,0,1)-3*3600000;
+  let sec=Math.max(0,Math.floor((next-now.getTime())/1000));
+  if(moscow.getUTCMonth()===0&&moscow.getUTCDate()===1){
+   label.textContent='С Новым годом!';value.textContent=String(year);return;
+  }
+  label.textContent='До '+String(year+1)+' по Москве';
+  const d=Math.floor(sec/86400);sec%=86400;
+  const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),ss=sec%60;
+  value.textContent=(d?d+' д ':'')+[h,m,ss].map(n=>String(n).padStart(2,'0')).join(':');
+ };
+ update();
+ setInterval(update,1000);
+
+ return box;
+}
 function postEl(post){
  const who=authors[post.by],a=document.createElement('article');a.dataset.id=post.id;
  a.append(avatarEl(who.av));
@@ -346,7 +396,16 @@ function postEl(post){
  const actions=document.createElement('div');actions.className='actions';
  const reply=document.createElement('button');reply.type='button';reply.className='reply-btn';reply.innerHTML=replyIcon+'<span>Ответить</span>';
  actions.append(likeButton(post.id,post.likes),reply);
- body.append(meta,p,actions);
+ body.append(meta,p);
+ if(post.image){
+  const im=document.createElement('img');im.className='post-image';
+  im.alt=post.image.alt;im.width=post.image.width;im.height=post.image.height;im.loading='lazy';im.decoding='async';
+  im.dataset.src=post.image.src;
+  body.append(im);
+ }
+ if(post.poll)body.append(pollEl(post));
+ if(post.countdown)body.append(countdownEl());
+ body.append(actions);
  const thread=document.createElement('div');thread.className='thread';
  const list=document.createElement('div');list.className='replies';
  const replies=(post.replies||[]).map(r=>replyEl(r,false));

@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Тихий вечер</title>
 <meta name="theme-color" content="#473339"><link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261231">
 </head><body data-scene="home">
 <main id="room" aria-label="Комната">
 <div class="frame" id="stage">
@@ -46,6 +46,7 @@
 <li><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="10" rx="1"/><path d="M12 13v3M12 16 6 22M12 16l6 6M8 16h8"/></svg><span><b>Мольберт</b> — на нём можно порисовать</span></li>
 <li><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="6.5"/><circle cx="5.5" cy="10" r="2.8"/><circle cx="18.5" cy="10" r="2.8"/><path d="M10.5 13.5h.01M13.5 13.5h.01" stroke-width="2.4"/><path d="M11 16h2"/></svg><span><b>Бусинка</b> — она спит на кровати, её можно погладить</span></li>
 <li><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span><b>Телефон на тумбочке</b> — там лента с записками</span></li>
+<li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg><span><b>Конверт на тумбочке</b> — внутри записка для тебя</span></li>
 <li><svg viewBox="0 0 24 24"><path d="M8 17V6l12-3v11M8 9l12-3"/><ellipse cx="5.3" cy="17.8" rx="3" ry="2.4" transform="rotate(-15 5.3 17.8)"/><ellipse cx="17.2" cy="14.8" rx="3" ry="2.4" transform="rotate(-15 17.2 14.8)"/></svg><span><b>Нота</b> справа вверху — тихий лоу-фай</span></li>
 </ul>
 <div class="welcome-actions"><button id="welcomeSkip" type="button">Пропустить</button><button id="welcomeEnter" type="button">Войти в комнату</button></div>
@@ -55,5 +56,6 @@
 <button class="dial" id="exit" aria-label="Вернуться" hidden><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
 <button class="dial" id="music" aria-label="Включить лоу-фай" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 17V6l12-3v11M8 9l12-3"/><ellipse cx="5.3" cy="17.8" rx="3" ry="2.4" transform="rotate(-15 5.3 17.8)" fill="currentColor"/><ellipse cx="17.2" cy="14.8" rx="3" ry="2.4" transform="rotate(-15 17.2 14.8)" fill="currentColor"/></svg><span id="bars"><i></i><i></i><i></i><i></i></span></button>
 <audio id="track" loop preload="none"></audio>
-<script src="room.js"></script>
+<script src="room.js?v=20261231"></script>
+<script src="secret.js?v=20261231"></script>
 </body></html>
