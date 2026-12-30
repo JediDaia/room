@@ -7,7 +7,7 @@
 </head><body data-scene="home">
 <main id="room" aria-label="Комната">
 <div class="frame" id="stage">
-<picture><source media="(min-aspect-ratio: 1/1)" srcset="wide.jpg"><img class="painting" alt="Зимний вечер. Пудель на кровати, кресла у ёлки, за окном падает снег." src="room.jpg" fetchpriority="high"></picture>
+<picture><source media="(min-aspect-ratio: 1/1)" srcset="wide.jpg"><img class="painting" alt="Зимний вечер. Бусинка на кровати, кресла у ёлки, за окном падает снег." src="room.jpg" fetchpriority="high"></picture>
 <div class="snow" id="smallSnow"></div>
 <div id="easel"></div>
 <div id="shade"></div>
@@ -21,12 +21,12 @@
 <button class="spot" style="left:11%;top:8%;width:80%;height:61%" aria-label="Подойти к окну" id="lean"></button></div>
 </section>
 <section class="scene" id="city" aria-label="У окна" inert><div id="outside"><img data-src="sky.jpg" decoding="async" alt="Петербург под снегом" draggable="false"></div><div class="snow" id="bigSnow"></div></section>
-<section class="scene" id="dog" aria-label="Рядом с пуделем" inert>
-<div class="frame close"><img class="painting" data-src="pet.jpg" decoding="async" alt="Устроился поудобнее и закрыл глаза"><button class="spot" id="stroke" aria-label="Погладить пуделя"></button></div>
+<section class="scene" id="dog" aria-label="Рядом с Бусинкой" inert>
+<div class="frame close"><img class="painting" data-src="pet.jpg" decoding="async" alt="Бусинка устроилась поудобнее и закрыла глаза"><button class="spot" id="stroke" aria-label="Погладить Бусинку"></button><p class="pet-note" id="petNote" aria-live="polite"><b>Бусинка</b><span>спит и тихонько сопит</span></p></div>
 </section>
 <canvas id="overlayBackdrop" aria-hidden="true"></canvas>
 <section class="scene overlay" id="phone" aria-label="Лента" inert>
-<div id="feed"><header><svg width="25" height="25" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"><path d="M28 11C25 0 5-3 4 15S23 33 27 24C31 14 12 11 11 18S22 24 21 14C21 8 14 7 11 11"/></svg>Для тебя</header><div id="posts"></div></div>
+<div id="feed"><header><svg width="25" height="25" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"><path d="M28 11C25 0 5-3 4 15S23 33 27 24C31 14 12 11 11 18S22 24 21 14C21 8 14 7 11 11"/></svg>Для тебя</header><div id="posts"></div><p class="feed-end">Здесь тихо. Можно листать дальше или вернуться в комнату.</p></div>
 </section>
 <section class="scene overlay" id="art" aria-label="Мольберт" inert>
 <div id="board"><canvas id="paper" width="900" height="1080" aria-label="Холст для рисунка"></canvas>
@@ -36,6 +36,22 @@
 <button id="undo" aria-label="Отменить"><svg viewBox="0 0 24 24"><path d="M4 11q3-6 10-5a8 8 0 1 1-4 15M4 4v8h8"/></svg></button>
 <button id="clear" aria-label="Чистый лист"><svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM14 2v6h6"/></svg></button></div></div></div>
 </section>
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" hidden>
+<div class="welcome-card">
+<p class="welcome-kicker">Тихий вечер</p>
+<h1 id="welcomeTitle">Заходи, тут тепло</h1>
+<p class="welcome-lead">Здесь можно просто побыть. Если захочется, тронь что-нибудь в комнате:</p>
+<ul class="welcome-list">
+<li><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/><path d="M7 7.5l.01 0M16.5 16l.01 0" stroke-width="2.6"/></svg><span><b>Окно</b> — за ним падает снег и светятся огни Петербурга</span></li>
+<li><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="10" rx="1"/><path d="M12 13v3M12 16 6 22M12 16l6 6M8 16h8"/></svg><span><b>Мольберт</b> — на нём можно порисовать</span></li>
+<li><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="6.5"/><circle cx="5.5" cy="10" r="2.8"/><circle cx="18.5" cy="10" r="2.8"/><path d="M10.5 13.5h.01M13.5 13.5h.01" stroke-width="2.4"/><path d="M11 16h2"/></svg><span><b>Бусинка</b> — она спит на кровати, её можно погладить</span></li>
+<li><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span><b>Телефон на тумбочке</b> — там лента с записками</span></li>
+<li><svg viewBox="0 0 24 24"><path d="M8 17V6l12-3v11M8 9l12-3"/><ellipse cx="5.3" cy="17.8" rx="3" ry="2.4" transform="rotate(-15 5.3 17.8)"/><ellipse cx="17.2" cy="14.8" rx="3" ry="2.4" transform="rotate(-15 17.2 14.8)"/></svg><span><b>Нота</b> справа вверху — тихий лоу-фай</span></li>
+</ul>
+<div class="welcome-actions"><button id="welcomeSkip" type="button">Пропустить</button><button id="welcomeEnter" type="button">Войти в комнату</button></div>
+</div>
+</div>
+<button class="dial" id="help" aria-label="Подсказка: что можно тронуть в комнате" hidden><svg viewBox="0 0 24 24"><path d="M9.2 9a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4.2"/><path d="M12 17.6h.01" stroke-width="2.6"/></svg></button>
 <button class="dial" id="exit" aria-label="Вернуться" hidden><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
 <button class="dial" id="music" aria-label="Включить лоу-фай" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 17V6l12-3v11M8 9l12-3"/><ellipse cx="5.3" cy="17.8" rx="3" ry="2.4" transform="rotate(-15 5.3 17.8)" fill="currentColor"/><ellipse cx="17.2" cy="14.8" rx="3" ry="2.4" transform="rotate(-15 17.2 14.8)" fill="currentColor"/></svg><span id="bars"><i></i><i></i><i></i><i></i></span></button>
 <audio id="track" loop preload="none"></audio>

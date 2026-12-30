@@ -13,11 +13,7 @@ function loadScene(to){
    if(im.decode)im.decode().catch(()=>{});
   }
  }
- if(to==='phone'){
-  for(const av of document.querySelectorAll('[data-pic]')){
-   av.style.backgroundImage='url('+av.dataset.pic+'.jpg)';av.removeAttribute('data-pic');
-  }
- }
+ if(to==='phone')$('feed').classList.add('avatars-loaded');
 }
 function syncMotion(previous){
  clearTimeout(motionTimer);
@@ -114,6 +110,8 @@ function show(to){
  $('room').inert=to!=='home';
  for(const p of document.querySelectorAll('.scene')){p.classList.toggle('active',p.id===to);p.inert=p.id!==to}
  $('exit').hidden=to==='home';
+ if(seenWelcome==='1'||welcome.hidden)help.hidden=to!=='home';
+ if(to!=='home')body.classList.remove('hints');
  const overlay=to==='art'||to==='phone';
  if(overlay)prepareOverlay();
  overlayBackdrop.classList.toggle('active',overlay);
@@ -148,7 +146,7 @@ const spots=[
 ['tree','Гирлянда',[30,19,15,20],[31,18,12,39]],
 ['art','Рисовать',[75,29,24,17],[77,28,21,30]],
 ['lamp','Изменить свет',[54,20,19,9],[57,19,12,16]],
-['dog','Погладить пуделя',[19,62,41,15],[20,71,26,20]],
+['dog','Погладить Бусинку',[19,62,41,15],[20,71,26,20]],
 ['seat','Взять чай',[78,67,15,8],[80,73,9,12]],
 ['phone','Почитать ленту',[85,74,15,10],[86,79,13,17]]
 ];
@@ -243,26 +241,179 @@ function pet(x,y){
 $('stroke').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);pet(e.clientX,e.clientY)};
 $('stroke').onpointermove=e=>{if(e.buttons&&Date.now()-last>320&&Math.hypot(px-e.clientX,py-e.clientY)>17)pet(e.clientX,e.clientY)};
 $('stroke').onclick=e=>{if(e.detail===0)pet(innerWidth/2,innerHeight*.45)};
+const petLines=['зажмурилась от удовольствия','вильнула хвостом во сне','прищурилась и вздохнула','уткнулась носом в лапы','ей тепло рядом с тобой'];
+let petCount=0,petTimer=0;
+function petNote(){
+ const note=$('petNote');note.lastChild.textContent=petLines[petCount++%petLines.length];
+ note.classList.add('awake');clearTimeout(petTimer);
+ petTimer=setTimeout(()=>{note.classList.remove('awake');note.lastChild.textContent='спит и тихонько сопит'},2600);
+}
+$('stroke').addEventListener('pointerdown',petNote);$('stroke').addEventListener('click',e=>{if(e.detail===0)petNote()});
+const avatarCount=14;
+const avatarIndex={zhenya:0,mira:1,lev:2,nina:3,sonya:4,businka:5,sketch:6,city:7,tree:8,gifts:9,cup:10,shelf:11,lamp:12,phone:13,you:6};
+const authors={
+ zhenya:{name:'Женя',handle:'@zhenya',av:'zhenya'},
+ businka:{name:'Бусинка',handle:'@businka',av:'businka'},
+ spb:{name:'Санкт-Петербург',handle:'@spb',av:'city'},
+ box:{name:'Коробка «Разное»',handle:'@raznoe',av:'gifts'},
+ tree:{name:'Ёлка',handle:'@elka',av:'tree'},
+ mira:{name:'Мира',handle:'@mira.tea',av:'mira'},
+ lev:{name:'Лев',handle:'@lev.books',av:'lev'},
+ nina:{name:'Нина',handle:'@nina.walks',av:'nina'},
+ sonya:{name:'Соня',handle:'@sonya.draws',av:'sonya'},
+ cup:{name:'Чашка на подоконнике',handle:'@tea',av:'cup'},
+ shelf:{name:'Книжная полка',handle:'@polka',av:'shelf'},
+ you:{name:'Ты',handle:'',av:'you'}
+};
+// Original notes keep their ids, so likes saved by the previous version stay on the same posts.
 const posts=[
-['Женя','У меня есть любимый момент. Когда ты уже рассказала что-то смешное, а сама ещё смеёшься. Я в этот момент обычно просто на тебя смотрю.','Ж'],
-['Пудель','она сказала «подвинься» и я подвинулся.\n\nтеперь у неё 8 сантиметров кровати.','pet'],
-['Санкт-Петербург','Спрашивали, будет ли солнце в декабре.\n\nСудя по тому, что она сейчас читает этот пост, будет.','sky'],
-['Женя','Мне с тобой нравится даже по отдельности заниматься своими делами в одной комнате. Особенно когда ты вдруг показываешь мне какую-нибудь дичь в телефоне.','Ж'],
-['Коробка «Разное»','Внутри меня паспорт, ложка, три зарядки и ещё одна коробка «Разное».\n\nЯ тоже не понимаю, как мы сюда попали.','Р'],
-['Пудель','проверил, не упало ли что-нибудь вкусное на кухне.\n\nпока писал, могло упасть.','pet'],
-['Ёлка','Стою нарядная, ничего не делаю. Все довольны.\n\nМогу поделиться опытом.','view'],
-['Женя','Знаешь, что я бы сейчас сделал? Поправил тебе одеяло, лёг рядом и сложил бы на тебя свои холодные ноги.\n\nНу ладно, сначала согрел бы.','Ж'],
-['Пудель','если она уснёт, я тут посижу.','pet'],
-['Женя','Я хотел, чтобы у тебя было место, где можно просто побыть. Даже когда вокруг коробки, пакеты и тридцать чатов.\n\nОбнимаю тебя.','Ж']
+ {id:'p0',by:'zhenya',time:'21:04',likes:14,text:'У меня есть любимый момент. Когда ты уже рассказала что-то смешное, а сама ещё смеёшься. Я в этот момент обычно просто на тебя смотрю.',replies:[
+  {id:'p0r1',by:'mira',time:'21:19',text:'это очень видно со стороны, кстати. он правда просто смотрит.'},
+  {id:'p0r2',by:'zhenya',time:'21:26',text:'меня раскрыли.'}
+ ]},
+ {id:'p1',by:'businka',time:'22:02',likes:23,text:'она сказала «подвинься» и я подвинулась.\n\nтеперь у неё 8 сантиметров кровати.',replies:[
+  {id:'p1r1',by:'zhenya',time:'22:10',text:'Бусинка, ты заняла всю подушку. я видел.'},
+  {id:'p1r2',by:'businka',time:'22:12',text:'это была стратегическая подушка.'},
+  {id:'p1r3',by:'tree',time:'22:30',text:'подтверждаю. подушка была стратегическая.'}
+ ]},
+ {id:'p2',by:'spb',time:'22:15',likes:31,text:'Спрашивали, будет ли солнце в декабре.\n\nСудя по тому, что она сейчас читает этот пост, будет.'},
+ {id:'n2',by:'lev',time:'22:48',likes:9,text:'Если нужен фильм на такой вечер: «Магазинчик за углом». Там письма, снег и люди, которые долго не догадываются о главном.\n\nСмотреть под пледом. Плед обязателен.',replies:[
+  {id:'n2r1',by:'sonya',time:'23:01',text:'а я бы добавила «Эта замечательная жизнь». там тоже снег и всё заканчивается хорошо.'},
+  {id:'n2r2',by:'lev',time:'23:05',text:'принято. записываю в зимний список.'}
+ ]},
+ {id:'p3',by:'zhenya',time:'23:10',likes:18,text:'Мне с тобой нравится даже по отдельности заниматься своими делами в одной комнате. Особенно когда ты вдруг показываешь мне какую-нибудь дичь в телефоне.'},
+ {id:'p4',by:'box',time:'23:37',likes:11,text:'Внутри меня паспорт, ложка, три зарядки и ещё одна коробка «Разное».\n\nЯ тоже не понимаю, как мы сюда попали.',replies:[
+  {id:'p4r1',by:'shelf',time:'23:45',text:'у меня на верхней полке тоже коробка. в ней только одна перчатка.'},
+  {id:'p4r2',by:'box',time:'23:50',text:'вторая, наверное, у меня. проверю после праздников.'}
+ ]},
+ {id:'n4',by:'nina',time:'вчера',likes:17,text:'Совет на выходные: выйти пройтись, когда только выпал снег и его ещё никто не тронул. Лучше поздно, когда фонари уже горят.\n\nИдти медленно. Слушать, как он скрипит. Возвращаться с холодными щеками и сразу к чаю.'},
+ {id:'p5',by:'businka',time:'00:03',likes:27,text:'проверила, не упало ли что-нибудь вкусное на кухне.\n\nпока писала, могло упасть.',replies:[
+  {id:'p5r1',by:'box',time:'00:08',text:'ничего не падало. я бы услышала.'},
+  {id:'p5r2',by:'businka',time:'00:09',text:'проверю ещё раз. на всякий случай.'}
+ ]},
+ {id:'p6',by:'tree',time:'00:14',likes:8,text:'Стою нарядная, ничего не делаю. Все довольны.\n\nМогу поделиться опытом.'},
+ {id:'n5',by:'shelf',time:'00:26',likes:7,text:'Книга на такой вечер — «Мой дедушка был вишней» Анджелы Нанетти. Тёплая, немного грустная и очень добрая.\n\nЧитать медленно, по одной главе, пока остывает чай.'},
+ {id:'p7',by:'zhenya',time:'00:41',likes:21,text:'Знаешь, что я бы сейчас сделал? Поправил тебе одеяло, лёг рядом и сложил бы на тебя свои холодные ноги.\n\nНу ладно, сначала согрел бы.'},
+ {id:'n6',by:'sonya',time:'00:55',likes:12,text:'Сегодня рисовала окно, пока все спали. Получилось не окно, а кот. Не знаю, как так вышло.\n\nОставлю. Кот тоже зимний.',replies:[
+  {id:'n6r1',by:'businka',time:'01:02',text:'кот одобрен. я его обнюхала.'},
+  {id:'n6r2',by:'sonya',time:'01:04',text:'спасибо, Бусинка. это лучшая рецензия.'},
+  {id:'n6r3',by:'zhenya',time:'01:10',text:'мольберт в комнате свободен, если захочешь попробовать.'}
+ ]},
+ {id:'p8',by:'businka',time:'01:18',likes:34,text:'если она уснёт, я тут посижу.'},
+ {id:'p9',by:'zhenya',time:'01:47',likes:42,text:'Я хотел, чтобы у тебя было место, где можно просто побыть. Даже когда вокруг коробки, пакеты и тридцать чатов.\n\nОбнимаю тебя.'}
 ];
-posts.forEach(([name,copy,pic],idx)=>{
- let a=document.createElement('article');a.innerHTML='<div class="avatar"></div><div><b></b><p></p><button aria-label="Нравится">'+heart+'</button></div>';let av=a.firstChild;
- if(pic.length>1){av.dataset.pic=pic;av.style.backgroundPosition='center'}else{av.textContent=pic;av.style.backgroundColor=idx===4?'#967151':'#864943'}
- a.querySelector('b').textContent=name;a.querySelector('p').textContent=copy;
- let b=a.querySelector('button'),k='like'+idx;b.setAttribute('aria-pressed',read(k)||'false');
- b.onclick=()=>{let value=String(b.getAttribute('aria-pressed')!=='true');save(k,value);b.setAttribute('aria-pressed',value)};
- $('posts').append(a)
-});
+const replyIcon='<svg viewBox="0 0 24 24"><path d="M20.5 11.6a8 8 0 0 1-8.4 8 9 9 0 0 1-3.6-.8L4 20l1.3-4A7.8 7.8 0 0 1 4 11.6a8 8 0 0 1 8.2-8 8 8 0 0 1 8.3 8Z"/></svg>';
+let savedReplies={};
+try{savedReplies=JSON.parse(read('replies')||'{}')||{}}catch{savedReplies={}}
+function plural(n,one,few,many){const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?one:a>=2&&a<=4&&(b<12||b>14)?few:many)}
+function avatarEl(key,small){
+ const a=document.createElement('div');a.className=small?'avatar small':'avatar';
+ a.style.backgroundPosition=(avatarIndex[key]*100/(avatarCount-1))+'% 0';
+ a.setAttribute('aria-hidden','true');return a;
+}
+function likeButton(id,base){
+ const b=document.createElement('button');b.type='button';b.className='like';b.innerHTML=heart+'<span></span>';
+ const count=b.lastChild;
+ const paint=()=>{const on=b.getAttribute('aria-pressed')==='true';count.textContent=String(base+(on?1:0));b.ariaLabel=(on?'Не нравится':'Нравится')+', '+count.textContent};
+ b.setAttribute('aria-pressed',read('like.'+id)||'false');paint();
+ b.onclick=()=>{const value=String(b.getAttribute('aria-pressed')!=='true');save('like.'+id,value);b.setAttribute('aria-pressed',value);paint();
+  b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')};
+ return b;
+}
+function replyEl(r,mine){
+ const who=authors[r.by]||authors.you,el=document.createElement('div');el.className='reply';
+ el.append(avatarEl(who.av,true));
+ const body=document.createElement('div'),meta=document.createElement('div');meta.className='meta';
+ const name=document.createElement('b');name.textContent=who.name;
+ if(who.handle){const handle=document.createElement('span');handle.textContent=who.handle;meta.append(name,handle)}else meta.append(name);
+ const time=document.createElement('span');time.textContent='· '+(r.time||'');
+ meta.append(time);
+ const p=document.createElement('p');p.textContent=r.text;
+ body.append(meta,p);el.append(body);
+ if(mine)el.classList.add('mine');
+ return el;
+}
+function postEl(post){
+ const who=authors[post.by],a=document.createElement('article');a.dataset.id=post.id;
+ a.append(avatarEl(who.av));
+ const body=document.createElement('div');body.className='post-body';
+ const meta=document.createElement('div');meta.className='meta';
+ const name=document.createElement('b');name.textContent=who.name;
+ const handle=document.createElement('span');handle.textContent=who.handle;
+ const time=document.createElement('span');time.textContent='· '+post.time;
+ meta.append(name,handle,time);
+ const p=document.createElement('p');p.textContent=post.text;
+ const actions=document.createElement('div');actions.className='actions';
+ const reply=document.createElement('button');reply.type='button';reply.className='reply-btn';reply.innerHTML=replyIcon+'<span>Ответить</span>';
+ actions.append(likeButton(post.id,post.likes),reply);
+ body.append(meta,p,actions);
+ const thread=document.createElement('div');thread.className='thread';
+ const list=document.createElement('div');list.className='replies';
+ const replies=(post.replies||[]).map(r=>replyEl(r,false));
+ const mine=(Array.isArray(savedReplies[post.id])?savedReplies[post.id]:[]).filter(t=>typeof t==='string'&&t.trim()).map(t=>replyEl({by:'you',time:'только что',text:t},true));
+ const all=replies.concat(mine);
+ const folded=all.length>2;
+ all.forEach((el,i)=>{if(folded&&i>=1)el.classList.add('folded');list.append(el)});
+ if(all.length){
+  thread.append(list);
+  if(folded){
+   const more=document.createElement('button');more.type='button';more.className='more';
+   const hidden=all.length-1;more.textContent='Показать ещё '+plural(hidden,'ответ','ответа','ответов');
+   more.onclick=()=>{const open=thread.classList.toggle('open');more.textContent=open?'Свернуть ответы':'Показать ещё '+plural(hidden,'ответ','ответа','ответов')};
+   thread.append(more);
+  }
+  body.append(thread);
+ }
+ const form=document.createElement('form');form.className='reply-form';form.hidden=true;
+ form.innerHTML='<input maxlength="240" placeholder="Написать ответ…" aria-label="Твой ответ"><button type="submit">Отправить</button>';
+ form.onsubmit=e=>{
+  e.preventDefault();const input=form.querySelector('input'),text=input.value.trim();if(!text)return;
+  if(!Array.isArray(savedReplies[post.id]))savedReplies[post.id]=[];
+  savedReplies[post.id].push(text);save('replies',JSON.stringify(savedReplies));
+  if(!thread.parentNode){thread.append(list);body.append(thread)}
+  thread.classList.add('open');
+  const el=replyEl({by:'you',time:'только что',text},true);el.classList.add('fresh');list.append(el);
+  input.value='';form.hidden=true;
+ };
+ reply.onclick=()=>{form.hidden=!form.hidden;if(!form.hidden)form.querySelector('input').focus({preventScroll:true})};
+ body.append(form);
+ a.append(body);
+ return a;
+}
+// Likes from the previous version were stored by position: like0 … like9.
+posts.filter(p=>/^p\d$/.test(p.id)).forEach(p=>{const old=read('like'+p.id[1]);if(old!==null&&read('like.'+p.id)===null)save('like.'+p.id,old)});
+for(const post of posts)$('posts').append(postEl(post));
+
+// Gentle first-visit welcome, and a small "?" to see it again.
+const welcome=$('welcome'),help=$('help');
+let welcomeReturn=null,hintTimer=0;
+function showHints(){
+ clearTimeout(hintTimer);body.classList.add('hints');
+ hintTimer=setTimeout(()=>body.classList.remove('hints'),6500);
+}
+function openWelcome(){
+ welcomeReturn=document.activeElement;
+ welcome.hidden=false;requestAnimationFrame(()=>welcome.classList.add('shown'));
+ $('room').inert=true;help.hidden=true;
+ $('welcomeEnter').focus({preventScroll:true});
+}
+function closeWelcome(){
+ if(welcome.hidden)return;
+ try{localStorage.setItem('room_onboarding_seen_v1','1')}catch{}
+ welcome.classList.remove('shown');
+ $('room').inert=false;
+ setTimeout(()=>{welcome.hidden=true},320);
+ if(scene==='home')help.hidden=false;
+ showHints();
+ if(welcomeReturn&&welcomeReturn.focus)welcomeReturn.focus({preventScroll:true});
+}
+$('welcomeSkip').onclick=closeWelcome;$('welcomeEnter').onclick=closeWelcome;
+welcome.onclick=e=>{if(e.target===welcome)closeWelcome()};
+help.onclick=openWelcome;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!welcome.hidden){e.stopPropagation();closeWelcome()}},true);
+let seenWelcome=null;try{seenWelcome=localStorage.getItem('room_onboarding_seen_v1')}catch{}
+if(seenWelcome==='1')help.hidden=false;else openWelcome();
+
 const paper=$('paper'),ctx=paper.getContext('2d'),historyList=[];
 let color,active=null,empty=true;
 const tones=[['Уголь','#403538'],['Корица','#955333'],['Вишня','#ba454d'],['Мёд','#e6a348'],['Хвоя','#497963'],['Вечер','#43638b'],['Сирень','#98779d'],['Снег','#fffefa']];
